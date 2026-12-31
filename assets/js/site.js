@@ -24,7 +24,8 @@
   function loadFavs() {
     try {
       var raw = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
-      return new Set(Array.isArray(raw) ? raw.filter(function (id) { return typeof id === "string"; }) : []);
+      var validIds = new Set(MODS.map(function (mod) { return mod.id; }));
+      return new Set(Array.isArray(raw) ? raw.filter(function (id) { return typeof id === "string" && validIds.has(id); }) : []);
     } catch (e) {
       return new Set();
     }
