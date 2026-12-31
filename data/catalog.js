@@ -42,6 +42,7 @@ window.AZUMC_MODS = [
           ext: ".mcaddon"
         }
       }
+    ],
     file: null
   }
 ];
